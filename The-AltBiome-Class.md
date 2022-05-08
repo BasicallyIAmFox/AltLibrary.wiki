@@ -16,6 +16,34 @@ namespace AltExample.Content.AltBiomes
     }
 }
 ```
+## UI Graphics
+There are several overridable fields that can be overridden to handle the appearance of an AltBiome on the world creation and world selection screens.
+
+### IconLarge and IconSmall
+`IconSmall` is used by all biome types, and should be the path to your biome's basic bestiary icon.
+`IconLarge` is primarily intended for Evil biomes, and is the path to the graphic that is shown on the world creation screen's preview in the top right (the one with the bunny).
+
+### WorldIcon
+For Jungle and Hell alts, override this field and set it equal to `""`.
+```
+public override string WorldIcon => "";
+```
+For Evil and Hallow alts, this should be a path to a folder containing your biome's overlays for the trees of various special seeds.
+```
+public override string WorldIcon => "YourMod/Assets/WorldIcon/YourBiome/";
+```
+This example would point to the files `Anniversary.png`, `DontStarve.png`, `Drunk.png`, `DrunkBase.png`, `ForTheWorthy.png`, `Normal.png`, and `NotTheBees.png` inside the `Assets/WorldIcon/YourBiome` folder.
+
+### Loading Bars
+Evil and Underworld alts will influence the appearance of the loading bars during world creation.
+Evil biomes use the fields `OuterTexture` and `OuterColor`, while Underworld alts use `LowerTexture`.
+`OuterTexture` and `LowerTexture` are both strings which should be set to a direct path to your biome's loading bar graphic.
+`OuterColor` is a `Color` which will change the color of the inside of the primary loading bar, and in most cases should correspond to your Evil biome's Hardmode spell material. (Cursed Flame, Ichor)
+```
+public override string OuterTexture => "YourMod/Assets/Loading/YourBiome";
+public override Color OuterColor => new(255, 0, 255);
+```
+This example will set the graphic of the primary loading bar to `YourBiome.png` in the `Assets/Loading/` folder of your mod, and the color of the inside of the loading bar to a vibrant magenta.
 
 ## SetStaticDefaults()
 Like most ModTypes, AltBiome makes use of SetStaticDefaults to allow you to set most values.
