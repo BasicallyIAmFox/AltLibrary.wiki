@@ -10,7 +10,7 @@ using AltLibrary;
 
 namespace AltExample.Content.AltBiomes
 {
-    internal class ExampleBiome : AltBiome
+    public class ExampleBiome : AltBiome
     {
         
     }
@@ -45,11 +45,29 @@ public override Color OuterColor => new(255, 0, 255);
 ```
 This example will set the graphic of the primary loading bar to `YourBiome.png` in the `Assets/Loading/` folder of your mod, and the color of the inside of the loading bar to a vibrant magenta.
 
+## SpreadingTiles and SpecialConversion
+`SpreadingTiles` and `SpecialConversion` are fields used by Evil and Hallow alts to define what blocks will spread the biome, as well as any special blocks that the biome can convert.
+
+`SpreadingTiles` is a List<int> which contains the TileIDs that will spread the biome, and in most cases should contain the same tiles that `BiomeStone`, `BiomeIce`, etc. have been set to inside `SetStaticDefaults()`
+```
+public override List<int> SpreadingTiles => new List<int> { ModContent.TileType<Tiles.YourStone>(), ModContent.TileType<Tiles.YourSand>() };
+```
+`SpecialConversion` is a Dictionary<int, int> which allows you to make your biome able to spread to blocks that other spreading biomes normally cannot. The first int is the tile that will be converted, and the second is the tile that it will be turned into.
+```
+public override Dictionary<int, int> SpecialConversion => new Dictionary<int, int> {
+   [TileID.ClayBlock] = ModContent.TileType<Tiles.YourClay>(),
+   [TileID.Cloud] = ModContent.TileType<Tiles.YourCloud>()
+};
+```
+
 ## SetStaticDefaults()
 Like most ModTypes, AltBiome makes use of SetStaticDefaults to allow you to set most values.
 
 ### BiomeType
 `BiomeType` is an enum value that tells the library which biome your AltBiome is an alternative to. There are four possible values for this, being `BiomeType.Evil`, `BiomeType.Hallow`, `BiomeType.Hell`, and `BiomeType.Jungle`. 
+
+### Selectable
+`Selectable` is a boolean that determines whether or not your biome will appear as an option on the world creation screen. This value is `true` gy default.
 
 ### BiomeGrass and BiomeMowedGrass
 `BiomeGrass` is an int representing the TileID of your biome's primary grass block. This field is used by Evil, Hallow, and Jungle alts. The specified block will spread to nearby dirt, or mud in the case of Jungle alts. 
