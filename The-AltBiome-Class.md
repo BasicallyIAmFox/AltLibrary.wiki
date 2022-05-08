@@ -67,7 +67,7 @@ Like most ModTypes, AltBiome makes use of SetStaticDefaults to allow you to set 
 `BiomeType` is an enum value that tells the library which biome your AltBiome is an alternative to. There are four possible values for this, being `BiomeType.Evil`, `BiomeType.Hallow`, `BiomeType.Hell`, and `BiomeType.Jungle`. 
 
 ### Selectable
-`Selectable` is a boolean that determines whether or not your biome will appear as an option on the world creation screen. This value is `true` gy default.
+`Selectable` is a boolean that determines whether or not your biome will appear as an option on the world creation screen. This value is `true` by default.
 
 ### BiomeGrass and BiomeMowedGrass
 `BiomeGrass` is an int representing the TileID of your biome's primary grass block. This field is used by Evil, Hallow, and Jungle alts. The specified block will spread to nearby dirt, or mud in the case of Jungle alts. 
@@ -87,6 +87,11 @@ Intended for Evil alts, `MudToDirt` is a boolean representing whether your sprea
 
 ### Dungeon chest
 `BiomeChestItem`, `BiomeChestTile`, and `BiomeChestTileStyle` are int fields representing the ItemID, TileID, and tile style of your special dungeon chest loot item, your dungeon chest itself, and the tile style of your chest tile (if your chest is part of a shared ModTile class with other chests).
+
+### Boss loot
+For Hallow alts, `MechDropItemType` should be set to your biome's equivalent to Hallowed Bars. The Mechanical Bosses will drop `MechDropItemType` in the same quantities as Hallowed Bars are dropped in worlds with Hallow.
+
+For Evil alts, the fields `BiomeOreItem`, `SeedType`, and `ArrowType` represent items to be dropped by the Eye of Cthulhu in quantities comparable to EoC's Demonite/Crimtane ore, Corrupt/Crimson seed, and Unholy Arrow drops. If your biome does not have an equivalent to Unholy Arrows, you can leave the `ArrowType` field alone.
 
 ### AltarTile
 `AltarTile` is an int field which represents either your Evil biome's equivalent to Demon Altars or your Underworld biome's equivalent to Hellforges. 
