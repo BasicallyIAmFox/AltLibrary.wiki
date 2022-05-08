@@ -21,14 +21,36 @@ namespace AltExample.Content.AltBiomes
 Like most ModTypes, AltBiome makes use of SetStaticDefaults to allow you to set most values.
 
 ### BiomeType
-BiomeType is an enum value that tells the library which biome your AltBiome is an alternative to. There are four possible values for this, being `BiomeType.Evil`, `BiomeType.Hallow`, `BiomeType.Hell`, and `BiomeType.Jungle`. 
+`BiomeType` is an enum value that tells the library which biome your AltBiome is an alternative to. There are four possible values for this, being `BiomeType.Evil`, `BiomeType.Hallow`, `BiomeType.Hell`, and `BiomeType.Jungle`. 
 
 ### BiomeGrass and BiomeMowedGrass
-BiomeGrass is an int representing the TileID of your biome's primary grass block. This field is used by Evil, Hallow, and Jungle alts. The specified block will spread to nearby dirt, or mud in the case of Jungle alts. 
+`BiomeGrass` is an int representing the TileID of your biome's primary grass block. This field is used by Evil, Hallow, and Jungle alts. The specified block will spread to nearby dirt, or mud in the case of Jungle alts. 
 
-BiomeMowedGrass is an int representing the TileID of your biome's mowed grass, if it has one. This field primarily exists for Hallow alts, but will work for Evil and Jungle alts as well. This is the tile your BiomeGrass will turn into when a Lawnmower is used on it. 
+`BiomeMowedGrass` is an int representing the TileID of your biome's mowed grass, if it has one. This field primarily exists for Hallow alts, but will work for Evil and Jungle alts as well. This is the tile your BiomeGrass will turn into when a Lawnmower is used on it. 
 
 ### BiomeOre and BiomeOreBrick
-BiomeOre is an int representing the TileID of your biome's associated ore, and BiomeOreBrick is the TileID of that ore's brick. 
+`BiomeOre` is an int representing the TileID of your biome's associated ore, and `BiomeOreBrick` is the TileID of that ore's brick. 
 For Jungle alts, these blocks slow down the spread of nearby evil biomes, and the ore will grow in the same way that chlorophyte does. 
-For Evil alts, the ore will spawn naturally in the world and the brick will be the block that encapsulates the loot from WoF.
+For Evil alts, the ore will spawn naturally in the world and the brick will be the block that encapsulates the loot from WoF (or alternates.)
+
+### Conversion tile fields
+`BiomeStone`, `BiomeIce`, `BiomeSand`, `BiomeSandstone`, `BiomeHardenedSand`, `BiomeThornBush`, and `BiomeJungleGrass` are all int fields for Hallow and Evil alts that represent the blocks that their corresponding vanilla tiles will be converted into. It is important to note that `BiomeJungleGrass` should not be used for Jungle alts, use `BiomeGrass` instead.
+
+### MudToDirt
+Intended for Evil alts, `MudToDirt` is a boolean representing whether your spreading biome will convert nearby mud into dirt as the Corruption and Crimson do. 
+
+### Dungeon chest
+`BiomeChestItem`, `BiomeChestTile`, and `BiomeChestTileStyle` are int fields representing the ItemID, TileID, and tile style of your special dungeon chest loot item, your dungeon chest itself, and the tile style of your chest tile (if your chest is part of a shared ModTile class with other chests).
+
+### AltarTile
+`AltarTile` is an int field which represents either your Evil biome's equivalent to Demon Altars or your Underworld biome's equivalent to Hellforges. 
+
+### BossBulb
+If your Jungle alt uses a mechanic similar to Plantera's Bulb, where a boss spawns when a tile on top of mud/grass is broken, you can define `BossBulb` as the TileID of that tile to prevent the spread of the biome's ore (Chlorophyte in the case of the Jungle) from breaking the tile and spawning the boss.
+
+### Blood Moon Critters 
+`BloodBunny`, `BloodGoldfish`, and `BloodPenguin` should be set to your Evil biome's equivalent to Corrupt/Vicious critters which Bunnies, Goldfish, and Penguins transform into during a Blood Moon.
+
+### MimicType and MimicKeyType 
+`MimicType` is the NPCID of the monster that will spawn when you place a Key of Night or Key of Light into an empty chest, depending on whether your biome is an Evil or a Hallow. 
+If you wish for your biome to use a different item in place of the usual key, you can define it using `MimicKeyType`.
