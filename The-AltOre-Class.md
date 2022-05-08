@@ -16,3 +16,21 @@ namespace AltExample.Content.AltOres
     }
 }
 ```
+## UI Graphics
+`NameColor` can be used to change the color of your ore's name on the world creation screen.
+```
+public override Color NameColor => new(0, 255, 0);
+```
+This example sets the name color to a bright green.
+
+## SetStaticDefaults()
+Like most ModTypes, AltOre makes use of SetStaticDefaults to allow you to set most values.
+
+### OreType
+`OreType` is an enum value that tells the library which ore tier your AltOre is an alternative to. There are seven possible values for this, being `OreType.Copper`, `OreType.Iron`, `OreType.Silver`, `OreType.Gold`, `OreType.Cobalt`, `OreType.Mythril`, and `OreType.Adamantite`.
+
+### Selectable
+`Selectable` is a boolean that determines whether or not your ore will appear as an option on the world creation screen. This value is `true` by default.
+
+### Ore and Bar
+`ore` and `bar` are integer values representing your ore's TileID and its bar's ItemID respectively. These are used during world generation to place your ore in the world and its bars into chests.
